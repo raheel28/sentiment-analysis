@@ -1,26 +1,16 @@
-#  Sentiment Analysis of Product Reviews
+# IMDb review sentiment analysis
 
-A machine learning project that classifies product reviews as **Positive**, **Negative**, or **Neutral** using **TF-IDF** and **Logistic Regression**.  
-This project fetches real review data from an **online dataset (IMDB Reviews)** and performs end-to-end sentiment analysis.
+This Python script classifies movie reviews as positive or negative. It samples 4,000 IMDb reviews, removes punctuation and stop words, then trains a logistic regression classifier on TF-IDF features.
 
----
+## Run locally
 
-##  Features
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python sentiment_analysis.py
+```
 
-- Fetches real-world review data from [Hugging Face Datasets](https://huggingface.co/datasets/imdb)
-- Cleans and preprocesses text (lowercasing, stopword removal, punctuation cleanup)
-- Uses TF-IDF Vectorization for text representation
-- Trains a Logistic Regression model for sentiment classification
-- Evaluates model performance using accuracy, precision, recall, and F1-score
-- Visualizes confusion matrix with Seaborn
-- Allows custom text prediction for any product review
+The first run downloads IMDb reviews and the NLTK stop words. The script prints classification metrics and displays a confusion matrix. Close the plot to see predictions for the sample reviews.
 
----
-
-##  Tech Stack
-
-- **Python 3**
-- **Libraries:** `scikit-learn`, `nltk`, `datasets`, `pandas`, `numpy`, `matplotlib`, `seaborn`
-
----
-
+The script pools samples from the original splits and makes a new 80/20 split. Scores vary across runs because the initial sample is random.
